@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Whisk &amp; Co — Artisan Baking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* Fallback fonts if Google Fonts fail to load */
+    body { font-family: 'Lato', Arial, sans-serif; }
+    h1,h2,h3,.nav-logo,.footer-logo { font-family: 'Playfair Display', Georgia, serif; }
+  </style>
+  <style>
+    :root{
+      --cream:#fdf6ec;--warm-white:#fffaf4;--brown:#3e1f00;
+      --caramel:#c47c2b;--gold:#e8a840;--dusty-rose:#d4826a;
+      --muted:#8a6a52;--text:#2c1a0e;--light-brown:#7a4a1e;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--cream);color:var(--text);font-family:'Lato',sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}
+
+    /* SCROLL PROGRESS */
+    #progress{position:fixed;top:0;left:0;height:3px;width:0%;z-index:9999;background:linear-gradient(90deg,var(--caramel),var(--gold),var(--dusty-rose));transition:width 0.1s linear;}
+
+    /* NAV */
+    nav{position:fixed;top:3px;width:100%;z-index:500;background:rgba(253,246,236,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(196,124,43,0.2);padding:16px 60px;display:flex;justify-content:space-between;align-items:center;transition:padding 0.3s,box-shadow 0.3s;}
+    nav.scrolled{padding:10px 60px;box-shadow:0 4px 24px rgba(62,31,0,0.10);}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--brown);letter-spacing:2px;}
+    .nav-links{display:flex;gap:28px;list-style:none;}
+    .nav-links a{text-decoration:none;color:var(--muted);font-size:0.75rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;transition:color 0.3s;position:relative;padding-bottom:4px;}
+    .nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--caramel);transition:width 0.3s;border-radius:2px;}
+    .nav-links a:hover,.nav-links a.active{color:var(--caramel);}
+    .nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+    .nav-right{display:flex;align-items:center;gap:10px;}
+    .nav-btn{background:none;border:2px solid var(--caramel);color:var(--caramel);padding:7px 14px;cursor:pointer;font-family:'Lato',sans-serif;font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;transition:all 0.3s;border-radius:2px;}
+    .nav-btn:hover{background:var(--caramel);color:var(--cream);}
+
+    /* DARK MODE */
+    body.dark{--cream:#1a1208;--warm-white:#221a0e;--brown:#f5e6c8;--caramel:#e8a840;--gold:#f5c842;--muted:#c4a882;--text:#f5e6c8;--light-brown:#d4a870;}
+    body.dark nav{background:rgba(26,18,8,0.96);}
+    body.dark .hero{background:linear-gradient(160deg,#1a1208 0%,#221508 60%,#2a1a08 100%);}
+    body.dark .about-image{background:linear-gradient(135deg,#2a1a08,#3a2a10);}
+    body.dark .recipe-card,.dark .testimonial-card{background:#2a1a08;}
+    body.dark .faq-question{background:#2a1a08;}
+    body.dark .faq-answer{background:#221a0e;}
+    body.dark .newsletter{background:linear-gradient(135deg,#221508,#2a1a08);}
+    body.dark footer{background:#0e0a04;}
+    body.dark .converter-box,.dark .chat-window{background:#221a0e;border-color:rgba(232,168,64,0.2);}
+
+    /* SEASONAL BANNER */
+    .seasonal-banner{background:linear-gradient(90deg,#8b4513,#c47c2b,#e8a840,#c47c2b,#8b4513);background-size:300% 100%;animation:shimmer 6s linear infinite;padding:12px 60px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+    @keyframes shimmer{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+    .seasonal-text{font-size:0.82rem;color:var(--cream);letter-spacing:1.5px;font-weight:700;}
+    .seasonal-text em{font-style:normal;color:#fff3d0;}
+    .seasonal-close{background:none;border:none;color:rgba(255,255,255,0.6);font-size:1.2rem;cursor:pointer;padding:0 4px;transition:color 0.2s;}
+    .seasonal-close:hover{color:#fff;}
+
+    /* HERO */
+    .hero{min-height:100vh;background:linear-gradient(160deg,#fdf6ec 0%,#f5e6d0 60%,#ead4b2 100%);display:flex;align-items:center;padding:120px 60px 80px;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;top:-100px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(232,168,64,0.15) 0%,transparent 70%);border-radius:50%;}
+    .hero::after{content:'';position:absolute;bottom:-80px;left:20%;width:400px;height:400px;background:radial-gradient(circle,rgba(212,130,106,0.12) 0%,transparent 70%);border-radius:50%;}
+    .hero-content{max-width:580px;z-index:2;}
+    .hero-eyebrow{font-size:0.78rem;letter-spacing:4px;text-transform:uppercase;color:var(--caramel);font-weight:700;margin-bottom:20px;animation:fadeUp 0.8s ease both;}
+    .hero h1{font-family:'Playfair Display',serif;font-size:5rem;line-height:1.05;color:var(--brown);margin-bottom:28px;animation:fadeUp 0.8s 0.15s ease both;}
+    .hero h1 em{color:var(--caramel);font-style:italic;}
+    .hero-desc{font-size:1.1rem;line-height:1.8;color:var(--muted);max-width:440px;margin-bottom:44px;animation:fadeUp 0.8s 0.3s ease both;}
+    .hero-btns{display:flex;gap:16px;animation:fadeUp 0.8s 0.45s ease both;}
+    .btn-primary{background:var(--brown);color:var(--cream);padding:16px 36px;text-decoration:none;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;transition:background 0.3s,transform 0.2s;display:inline-block;}
+    .btn-primary:hover{background:var(--caramel);transform:translateY(-2px);}
+    .btn-outline{border:2px solid var(--brown);color:var(--brown);padding:14px 34px;text-decoration:none;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;transition:all 0.3s;display:inline-block;}
+    .btn-outline:hover{background:var(--brown);color:var(--cream);}
+    .hero-visual{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:440px;height:440px;z-index:1;animation:floatIn 1s 0.3s ease both;}
+    .hero-circle{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#e8c97a 0%,#c47c2b 50%,#8b4513 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 30px 80px rgba(62,31,0,0.25);font-size:9rem;}
+
+    /* MARQUEE */
+    .marquee-bar{background:var(--brown);padding:14px 0;overflow:hidden;white-space:nowrap;}
+    .marquee-track{display:inline-flex;animation:marquee 25s linear infinite;}
+    .marquee-item{font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;padding:0 40px;}
+    .marquee-dot{color:var(--dusty-rose);}
+
+    /* COUNTDOWN */
+    .countdown-bar{background:linear-gradient(90deg,var(--brown),var(--light-brown));padding:22px 60px;display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;}
+    .cd-label{font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;}
+    .cd-boxes{display:flex;gap:12px;align-items:center;}
+    .cd-box{text-align:center;min-width:64px;background:rgba(255,255,255,0.08);padding:12px 16px;border:1px solid rgba(232,168,64,0.3);border-radius:4px;}
+    .cd-num{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--gold);font-weight:700;display:block;line-height:1;}
+    .cd-unit{font-size:0.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(253,246,236,0.45);margin-top:4px;display:block;}
+    .cd-sep{font-size:1.8rem;color:var(--caramel);font-weight:700;}
+    .cd-recipe-text{font-size:0.88rem;color:rgba(253,246,236,0.7);font-family:'Playfair Display',serif;font-style:italic;}
+
+    /* SECTION */
+    .section{padding:100px 60px;}
+    .section-label{font-size:0.72rem;letter-spacing:4px;text-transform:uppercase;color:var(--caramel);font-weight:700;margin-bottom:16px;}
+    .section h2{font-family:'Playfair Display',serif;font-size:3rem;color:var(--brown);margin-bottom:24px;line-height:1.2;}
+
+    /* ABOUT */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+    .about-text p{font-size:1.05rem;line-height:1.9;color:var(--muted);margin-bottom:20px;}
+    .about-stats{display:flex;gap:40px;margin-top:40px;}
+    .stat-num{font-family:'Playfair Display',serif;font-size:2.8rem;color:var(--caramel);font-weight:700;}
+    .stat-label{font-size:0.8rem;color:var(--muted);letter-spacing:1px;margin-top:4px;}
+    .about-image{background:linear-gradient(135deg,#f5e6d0,#e8c97a);border-radius:4px;height:420px;display:flex;align-items:center;justify-content:center;font-size:7rem;box-shadow:16px 16px 0 rgba(196,124,43,0.15);cursor:pointer;transition:transform 0.3s;}
+    .about-image:hover{transform:scale(1.02);}
+
+    /* RECIPES */
+    .recipes-section{background:var(--warm-white);}
+    .recipes-header{text-align:center;margin-bottom:28px;}
+    .search-row{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:24px;}
+    .search-box{position:relative;max-width:380px;flex:1;}
+    .search-box input{width:100%;padding:13px 20px 13px 44px;border:2px solid rgba(196,124,43,0.2);background:var(--cream);color:var(--text);font-family:'Lato',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.3s;}
+    .search-box input:focus{border-color:var(--caramel);}
+    .search-box::before{content:'🔍';position:absolute;left:14px;top:50%;transform:translateY(-50%);}
+    .filter-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:48px;}
+    .filter-tab{padding:10px 24px;border:2px solid rgba(196,124,43,0.25);background:transparent;color:var(--muted);font-family:'Lato',sans-serif;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;cursor:pointer;transition:all 0.25s;}
+    .filter-tab:hover{border-color:var(--caramel);color:var(--caramel);}
+    .filter-tab.active{background:var(--brown);color:var(--cream);border-color:var(--brown);}
+    .recipes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+    .recipe-card{background:var(--cream);border-radius:2px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;cursor:pointer;position:relative;}
+    .recipe-card:hover{transform:translateY(-8px);box-shadow:0 24px 48px rgba(62,31,0,0.12);}
+    .recipe-card.hidden{display:none;}
+    /* fav heart */
+    .fav-btn{position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.85);border:none;border-radius:50%;width:36px;height:36px;font-size:1.1rem;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center;transition:transform 0.2s,background 0.2s;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+    .fav-btn:hover{transform:scale(1.2);}
+    .fav-btn.saved{background:var(--dusty-rose);color:#fff;}
+    .recipe-img{height:220px;display:flex;align-items:center;justify-content:center;font-size:5rem;transition:transform 0.4s;overflow:hidden;}
+    .recipe-card:hover .recipe-img{transform:scale(1.06);}
+    .r1{background:linear-gradient(135deg,#f5deb3,#deb887);}
+    .r2{background:linear-gradient(135deg,#ffe4cc,#ffb88a);}
+    .r3{background:linear-gradient(135deg,#f0e6d3,#c8a06e);}
+    .r4{background:linear-gradient(135deg,#ffd9d9,#e8a0a0);}
+    .r5{background:linear-gradient(135deg,#e8f4d9,#b8d48e);}
+    .r6{background:linear-gradient(135deg,#ffe8b0,#f5c842);}
+    .recipe-body{padding:28px;}
+    .recipe-tag{font-size:0.68rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--caramel);font-weight:700;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;}
+    .read-time{font-size:0.68rem;color:var(--muted);font-weight:400;letter-spacing:0;}
+    .recipe-card h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--brown);margin-bottom:10px;}
+    .recipe-card p{font-size:0.9rem;color:var(--muted);line-height:1.7;margin-bottom:14px;}
+    .recipe-meta{display:flex;gap:16px;font-size:0.78rem;color:var(--muted);margin-bottom:12px;flex-wrap:wrap;}
+    .recipe-meta span{display:flex;align-items:center;gap:4px;}
+    .diff-label{font-size:0.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:5px;}
+    .diff-track{height:5px;background:rgba(196,124,43,0.15);border-radius:4px;overflow:hidden;margin-bottom:14px;}
+    .diff-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--caramel),var(--gold));transition:width 1.2s ease;}
+    .stars-row{display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+    .stars span{font-size:1.1rem;cursor:pointer;color:#d4c5a9;transition:color 0.15s,transform 0.15s;user-select:none;}
+    .stars span:hover,.stars span.lit{color:var(--gold);}
+    .stars span:hover{transform:scale(1.25);}
+    .rating-txt{font-size:0.74rem;color:var(--muted);}
+    .card-actions{display:flex;gap:8px;flex-wrap:wrap;}
+    .card-btn{flex:1;padding:9px 0;border:none;font-family:'Lato',sans-serif;font-size:0.7rem;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;cursor:pointer;transition:all 0.3s;white-space:nowrap;}
+    .cbp{background:var(--brown);color:var(--cream);}
+    .cbp:hover{background:var(--caramel);}
+    .cbo{background:transparent;border:2px solid var(--brown);color:var(--brown);}
+    .cbo:hover{background:var(--brown);color:var(--cream);}
+    .cbc{background:transparent;border:2px solid var(--caramel);color:var(--caramel);}
+    .cbc:hover{background:var(--caramel);color:var(--cream);}
+
+    /* SOCIAL SHARE */
+    .share-row{display:flex;gap:8px;margin-top:10px;align-items:center;}
+    .share-lbl{font-size:0.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700;}
+    .share-btn{width:30px;height:30px;border:none;border-radius:50%;cursor:pointer;font-size:0.8rem;display:flex;align-items:center;justify-content:center;transition:transform 0.2s,opacity 0.2s;}
+    .share-btn:hover{transform:scale(1.2);}
+    .sb-fb{background:#1877f2;color:#fff;}
+    .sb-tw{background:#000;color:#fff;}
+    .sb-wa{background:#25d366;color:#fff;}
+    .sb-lk{background:#0a66c2;color:#fff;}
+    .sb-cp{background:var(--caramel);color:#fff;}
+
+    /* TIPS */
+    .tips-section{background:var(--brown);padding:100px 60px;}
+    .tips-section .section-label{color:var(--gold);}
+    .tips-section h2{color:var(--cream);}
+    .tips-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:56px;}
+    .tip-card{border:1px solid rgba(255,255,255,0.1);padding:36px 28px;transition:border-color 0.3s,background 0.3s;}
+    .tip-card:hover{border-color:var(--gold);background:rgba(255,255,255,0.04);}
+    .tip-icon{font-size:2.4rem;margin-bottom:20px;}
+    .tip-card h4{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold);margin-bottom:12px;}
+    .tip-card p{font-size:0.88rem;line-height:1.75;color:rgba(255,255,255,0.65);}
+
+    /* RECIPE OF WEEK */
+    .rotw{background:linear-gradient(135deg,var(--brown) 0%,var(--light-brown) 100%);padding:80px 60px;}
+    .rotw-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+    .rotw-badge{font-size:0.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:16px;}
+    .rotw h2{font-family:'Playfair Display',serif;font-size:2.8rem;color:var(--cream);margin-bottom:20px;line-height:1.2;}
+    .rotw p{font-size:1rem;color:rgba(253,246,236,0.7);line-height:1.9;margin-bottom:32px;}
+    .rotw-meta{display:flex;gap:24px;margin-bottom:36px;flex-wrap:wrap;}
+    .rotw-meta span{font-size:0.8rem;color:rgba(253,246,236,0.65);}
+    .rotw-img{background:linear-gradient(135deg,#e8c97a,#c47c2b);height:380px;display:flex;align-items:center;justify-content:center;font-size:9rem;box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+    .rotw-ing{background:rgba(255,255,255,0.06);border:1px solid rgba(232,168,64,0.2);padding:24px;margin-bottom:24px;}
+    .rotw-ing h4{font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+    .rotw-ing ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;}
+    .rotw-ing li{font-size:0.82rem;color:rgba(253,246,236,0.65);background:rgba(255,255,255,0.06);padding:4px 12px;border-radius:2px;}
+
+    /* TESTIMONIALS */
+    .testimonials-section{background:var(--cream);}
+    .t-header{text-align:center;margin-bottom:56px;}
+    .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+    .testimonial-card{background:var(--warm-white);padding:36px 30px;border-left:3px solid var(--caramel);box-shadow:0 4px 20px rgba(62,31,0,0.05);transition:transform 0.3s,box-shadow 0.3s;}
+    .testimonial-card:hover{transform:translateY(-5px);box-shadow:0 12px 36px rgba(62,31,0,0.10);}
+    .t-stars{color:var(--gold);font-size:1rem;margin-bottom:16px;}
+    .t-quote{font-family:'Playfair Display',serif;font-size:1.05rem;font-style:italic;color:var(--text);line-height:1.75;margin-bottom:20px;}
+    .t-divider{width:32px;height:1px;background:var(--caramel);margin-bottom:16px;}
+    .t-name{font-size:0.82rem;font-weight:700;color:var(--brown);letter-spacing:1px;text-transform:uppercase;}
+    .t-role{font-size:0.75rem;color:var(--muted);margin-top:3px;}
+
+    /* FAQ */
+    .faq-section{background:var(--warm-white);}
+    .faq-section h2{margin-bottom:48px;}
+    .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1000px;}
+    .faq-item{border:1px solid rgba(196,124,43,0.2);overflow:hidden;}
+    .faq-question{width:100%;background:var(--cream);border:none;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:'Lato',sans-serif;font-size:0.95rem;font-weight:700;color:var(--brown);text-align:left;transition:background 0.25s;}
+    .faq-question:hover{background:#f5ead8;}
+    .faq-icon{font-size:1.2rem;color:var(--caramel);transition:transform 0.3s;flex-shrink:0;}
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;background:var(--warm-white);font-size:0.92rem;color:var(--muted);line-height:1.8;padding:0 24px;}
+    .faq-item.open .faq-answer{max-height:220px;padding:16px 24px 20px;}
+    .faq-item.open .faq-icon{transform:rotate(45deg);}
+    .faq-item.open .faq-question{background:#fdf0e0;}
+
+    /* NEWSLETTER */
+    .newsletter{background:linear-gradient(135deg,#f5e6d0 0%,#ead4b2 100%);text-align:center;padding:100px 60px;}
+    .newsletter h2{font-family:'Playfair Display',serif;font-size:2.8rem;color:var(--brown);margin-bottom:16px;}
+    .newsletter p{color:var(--muted);font-size:1.05rem;margin-bottom:44px;}
+    .nl-form{display:flex;max-width:500px;margin:0 auto;box-shadow:0 8px 32px rgba(62,31,0,0.15);}
+    .nl-form input{flex:1;padding:18px 24px;border:none;background:var(--cream);font-family:'Lato',sans-serif;font-size:0.95rem;color:var(--text);outline:none;}
+    .nl-form button{background:var(--brown);color:var(--cream);border:none;padding:18px 32px;font-family:'Lato',sans-serif;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;cursor:pointer;transition:background 0.3s;}
+    .nl-form button:hover{background:var(--caramel);}
+
+    /* FOOTER */
+    footer{background:var(--brown);color:rgba(255,255,255,0.5);padding:60px;display:flex;justify-content:space-between;align-items:center;}
+    .footer-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--cream);letter-spacing:2px;}
+    footer p{font-size:0.8rem;margin-top:8px;}
+    .footer-links{display:flex;gap:28px;}
+    .footer-links a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.3s;}
+    .footer-links a:hover{color:var(--gold);}
+
+    /* BACK TO TOP */
+    #btt{position:fixed;bottom:36px;right:36px;z-index:500;width:50px;height:50px;background:var(--brown);color:var(--cream);border:none;border-radius:50%;font-size:1.3rem;cursor:pointer;box-shadow:0 6px 24px rgba(62,31,0,0.28);opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s,background 0.3s;pointer-events:none;}
+    #btt.show{opacity:1;transform:translateY(0);pointer-events:all;}
+    #btt:hover{background:var(--caramel);}
+
+    /* TOAST */
+    #toast{position:fixed;bottom:104px;right:36px;z-index:3000;background:var(--brown);color:var(--cream);padding:14px 22px;font-size:0.85rem;font-weight:700;box-shadow:0 8px 24px rgba(62,31,0,0.3);transform:translateY(20px);opacity:0;transition:all 0.35s;pointer-events:none;border-radius:2px;}
+    #toast.show{transform:translateY(0);opacity:1;}
+
+    /* LIGHTBOX */
+    .overlay{position:fixed;inset:0;z-index:2000;background:rgba(30,15,0,0.9);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;backdrop-filter:blur(6px);}
+    .overlay.open{opacity:1;pointer-events:all;}
+    .lb-inner{background:var(--cream);max-width:520px;width:92%;transform:scale(0.9);transition:transform 0.3s;box-shadow:0 40px 80px rgba(0,0,0,0.4);overflow:hidden;max-height:90vh;overflow-y:auto;}
+    .overlay.open .lb-inner{transform:scale(1);}
+    .lb-img-area{height:240px;display:flex;align-items:center;justify-content:center;font-size:7rem;}
+    .lb-body{padding:28px 32px 32px;}
+    .lb-tag{font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--caramel);font-weight:700;margin-bottom:8px;}
+    .lb-body h3{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--brown);margin-bottom:12px;}
+    .lb-body p{font-size:0.9rem;color:var(--muted);line-height:1.75;margin-bottom:16px;}
+    .lb-meta{display:flex;gap:20px;font-size:0.8rem;color:var(--muted);margin-bottom:16px;}
+    .lb-close{position:absolute;top:18px;right:22px;background:none;border:none;font-size:1.8rem;color:var(--cream);cursor:pointer;z-index:10;}
+    .lb-close:hover{color:var(--gold);}
+    .lb-actions{display:flex;gap:12px;flex-wrap:wrap;}
+    .lb-btn-p{background:var(--brown);color:var(--cream);border:none;padding:12px 24px;font-family:'Lato',sans-serif;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;cursor:pointer;transition:background 0.3s;}
+    .lb-btn-p:hover{background:var(--caramel);}
+    .lb-btn-o{background:transparent;border:2px solid var(--brown);color:var(--brown);padding:10px 22px;font-family:'Lato',sans-serif;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;cursor:pointer;transition:all 0.3s;}
+    .lb-btn-o:hover{background:var(--brown);color:var(--cream);}
+    /* Checklist inside lightbox */
+    .checklist-section{margin-top:16px;border-top:1px solid rgba(196,124,43,0.2);padding-top:16px;}
+    .checklist-section h4{font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--caramel);font-weight:700;margin-bottom:12px;}
+    .checklist-items{display:flex;flex-direction:column;gap:8px;}
+    .checklist-items label{display:flex;align-items:center;gap:10px;font-size:0.88rem;color:var(--muted);cursor:pointer;}
+    .checklist-items input[type=checkbox]{accent-color:var(--caramel);width:16px;height:16px;cursor:pointer;}
+    .checklist-items input:checked+span{text-decoration:line-through;opacity:0.5;}
+
+    /* UNIT CONVERTER */
+    .converter-section{background:var(--warm-white);padding:80px 60px;}
+    .converter-section h2{margin-bottom:12px;}
+    .converter-section .section-label{margin-bottom:16px;}
+    .converter-box{background:var(--cream);border:1px solid rgba(196,124,43,0.2);padding:40px;max-width:700px;box-shadow:0 4px 20px rgba(62,31,0,0.06);}
+    .conv-tabs{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap;}
+    .conv-tab{padding:8px 20px;border:2px solid rgba(196,124,43,0.25);background:transparent;color:var(--muted);font-family:'Lato',sans-serif;font-size:0.75rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;cursor:pointer;transition:all 0.25s;}
+    .conv-tab.active{background:var(--brown);color:var(--cream);border-color:var(--brown);}
+    .conv-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+    .conv-group{display:flex;flex-direction:column;gap:6px;flex:1;min-width:120px;}
+    .conv-group label{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--caramel);font-weight:700;}
+    .conv-group input,.conv-group select{padding:12px 16px;border:2px solid rgba(196,124,43,0.2);background:var(--warm-white);color:var(--text);font-family:'Lato',sans-serif;font-size:0.95rem;outline:none;transition:border-color 0.3s;}
+    .conv-group input:focus,.conv-group select:focus{border-color:var(--caramel);}
+    .conv-arrow{font-size:1.4rem;color:var(--caramel);font-weight:700;margin-top:24px;}
+    .conv-result{margin-top:24px;padding:16px 20px;background:rgba(196,124,43,0.08);border-left:3px solid var(--caramel);}
+    .conv-result span{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--caramel);font-weight:700;}
+    .conv-result small{font-size:0.8rem;color:var(--muted);margin-left:8px;}
+
+    /* FLOATING CHAT */
+    #chat-fab{position:fixed;bottom:100px;right:36px;z-index:600;width:54px;height:54px;background:var(--caramel);color:#fff;border:none;border-radius:50%;font-size:1.4rem;cursor:pointer;box-shadow:0 6px 24px rgba(196,124,43,0.4);transition:transform 0.2s,background 0.2s;}
+    #chat-fab:hover{transform:scale(1.1);background:var(--brown);}
+    .chat-window{position:fixed;bottom:168px;right:36px;z-index:600;width:320px;background:var(--cream);border:1px solid rgba(196,124,43,0.25);box-shadow:0 16px 48px rgba(62,31,0,0.18);border-radius:4px;overflow:hidden;transform:scale(0.9) translateY(20px);transform-origin:bottom right;opacity:0;pointer-events:none;transition:all 0.3s;}
+    .chat-window.open{opacity:1;transform:scale(1) translateY(0);pointer-events:all;}
+    .chat-header{background:var(--brown);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;}
+    .chat-header span{color:var(--cream);font-weight:700;font-size:0.85rem;letter-spacing:1px;}
+    .chat-close{background:none;border:none;color:rgba(255,255,255,0.6);font-size:1.1rem;cursor:pointer;}
+    .chat-close:hover{color:#fff;}
+    .chat-msgs{height:220px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;}
+    .msg{max-width:85%;padding:10px 14px;font-size:0.84rem;line-height:1.5;border-radius:2px;}
+    .msg-bot{background:rgba(196,124,43,0.1);color:var(--text);align-self:flex-start;border-left:3px solid var(--caramel);}
+    .msg-user{background:var(--brown);color:var(--cream);align-self:flex-end;}
+    .chat-input-row{display:flex;border-top:1px solid rgba(196,124,43,0.15);}
+    .chat-input-row input{flex:1;padding:12px 14px;border:none;background:var(--warm-white);font-family:'Lato',sans-serif;font-size:0.85rem;outline:none;color:var(--text);}
+    .chat-input-row button{background:var(--caramel);color:#fff;border:none;padding:12px 16px;cursor:pointer;font-size:1rem;transition:background 0.2s;}
+    .chat-input-row button:hover{background:var(--brown);}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(32px);transition:opacity 0.8s ease,transform 0.8s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+
+    /* KEYFRAMES */
+    /* RECENTLY VIEWED */
+    #recently-viewed{position:fixed;bottom:0;left:0;right:0;z-index:400;background:rgba(253,246,236,0.97);backdrop-filter:blur(10px);border-top:2px solid rgba(196,124,43,0.2);padding:12px 60px;display:flex;align-items:center;gap:20px;transform:translateY(100%);transition:transform 0.4s ease;box-shadow:0 -4px 20px rgba(62,31,0,0.08);}
+    #recently-viewed.show{transform:translateY(0);}
+    .rv-label{font-size:0.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--caramel);font-weight:700;white-space:nowrap;flex-shrink:0;}
+    .rv-cards{display:flex;gap:12px;overflow-x:auto;flex:1;scrollbar-width:none;}
+    .rv-cards::-webkit-scrollbar{display:none;}
+    .rv-card{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--warm-white);border:1px solid rgba(196,124,43,0.2);cursor:pointer;flex-shrink:0;transition:border-color 0.2s,transform 0.2s;}
+    .rv-card:hover{border-color:var(--caramel);transform:translateY(-2px);}
+    .rv-emoji{font-size:1.4rem;}
+    .rv-info{display:flex;flex-direction:column;}
+    .rv-name{font-size:0.78rem;font-weight:700;color:var(--brown);white-space:nowrap;}
+    .rv-tag{font-size:0.65rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+    .rv-close{margin-left:auto;background:none;border:none;color:var(--muted);font-size:1rem;cursor:pointer;flex-shrink:0;padding:4px;}
+    .rv-close:hover{color:var(--brown);}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes floatIn{from{opacity:0;transform:translateY(-40%) scale(0.85)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* ── MOBILE HAMBURGER ── */
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--brown);transition:all 0.3s;}
+    .hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+    body.dark .hamburger span{background:var(--cream);}
+    .mobile-menu{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(253,246,236,0.98);z-index:550;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+    body.dark .mobile-menu{background:rgba(26,18,8,0.98);}
+    .mobile-menu.open{opacity:1;pointer-events:all;}
+    .mobile-menu a{font-family:'Lato',sans-serif;font-size:1.1rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:700;transition:color 0.3s;}
+    .mobile-menu a:hover{color:var(--caramel);}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:768px){
+      html,body{overflow-x:hidden;width:100%;max-width:100vw;}
+      img,video,canvas,svg{max-width:100%;}
+
+      nav{padding:12px 16px;}
+      .nav-links{display:none;}
+      .nav-right{display:none;}
+      .hamburger{display:flex;}
+
+      .hero{padding:90px 16px 50px;min-height:auto;}
+      .hero h1{font-size:2.4rem;line-height:1.1;}
+      .hero-desc{font-size:0.9rem;margin-bottom:28px;}
+      .hero-btns{flex-direction:column;gap:10px;width:100%;}
+      .btn-primary,.btn-outline{text-align:center;padding:14px 16px;width:100%;display:block;box-sizing:border-box;}
+      .hero-visual{display:none;}
+
+      .seasonal-banner{padding:8px 12px;flex-wrap:wrap;gap:6px;}
+      .seasonal-text{font-size:0.72rem;line-height:1.5;}
+
+      .countdown-bar{flex-direction:column;gap:10px;padding:16px 12px;text-align:center;}
+      .cd-boxes{justify-content:center;}
+      .cd-box{min-width:54px;padding:10px;}
+      .cd-num{font-size:1.5rem;}
+      .cd-recipe-text{font-size:0.72rem;text-align:center;display:block;}
+
+      .section{padding:50px 16px;}
+      .section h2{font-size:1.9rem;line-height:1.2;}
+
+      .about-grid{grid-template-columns:1fr;gap:24px;}
+      .about-image{height:200px;font-size:4rem;}
+      .about-stats{flex-wrap:wrap;gap:16px;margin-top:20px;}
+      .stat-num{font-size:1.9rem;}
+
+      .recipes-section{padding:50px 16px;}
+      .search-box{max-width:100%;width:100%;}
+      .filter-tabs{gap:6px;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;-webkit-overflow-scrolling:touch;}
+      .filter-tab{flex-shrink:0;padding:8px 12px;font-size:0.68rem;}
+      .recipes-grid{grid-template-columns:1fr;gap:20px;}
+      .recipe-img{height:160px;}
+      .recipe-body{padding:18px 14px;}
+      .recipe-card h3{font-size:1.1rem;}
+      .recipe-meta{flex-wrap:wrap;gap:8px;font-size:0.72rem;}
+      .card-actions{gap:6px;}
+      .card-btn{font-size:0.65rem;padding:9px 4px;}
+      .share-row{flex-wrap:wrap;gap:6px;}
+
+      .rotw{padding:50px 16px;}
+      .rotw-inner{grid-template-columns:1fr;gap:24px;}
+      .rotw h2{font-size:1.9rem;}
+      .rotw-img{height:180px;font-size:5rem;}
+      .rotw-meta{flex-wrap:wrap;gap:10px;}
+      .rotw-specs ul{gap:6px;}
+
+      .converter-section{padding:50px 16px;}
+      .converter-box{padding:18px 14px;max-width:100%;}
+      .conv-tabs{gap:5px;flex-wrap:wrap;}
+      .conv-tab{padding:7px 10px;font-size:0.65rem;}
+      .conv-row{flex-direction:column;gap:10px;}
+      .conv-arrow{transform:rotate(90deg);margin:0 auto;display:block;}
+      .conv-group{min-width:100%;width:100%;}
+      .conv-group input,.conv-group select{font-size:0.9rem;padding:10px 12px;width:100%;}
+
+      .tips-section{padding:50px 16px;}
+      .tips-section h2{font-size:1.9rem;color:var(--cream);}
+      .tips-grid{grid-template-columns:1fr;gap:12px;margin-top:28px;}
+      .tip-card{padding:20px 16px;}
+      .tip-icon{font-size:2rem;}
+      .tip-card h4{font-size:1rem;}
+      .tip-card p{font-size:0.85rem;}
+
+      .testimonials-section{padding:50px 16px;}
+      .testimonials-grid{grid-template-columns:1fr;gap:14px;}
+      .testimonials-section h2{font-size:1.9rem;}
+      .t-quote{font-size:0.92rem;}
+
+      .faq-section{padding:50px 16px;}
+      .faq-grid{grid-template-columns:1fr;gap:8px;max-width:100%;}
+      .faq-section h2{font-size:1.9rem;}
+      .faq-question{font-size:0.88rem;padding:15px 14px;}
+      .faq-answer{font-size:0.85rem;}
+
+      .newsletter{padding:50px 16px;}
+      .newsletter h2{font-size:1.9rem;}
+      .newsletter p{font-size:0.9rem;margin-bottom:24px;}
+      .nl-form{flex-direction:column;max-width:100%;}
+      .nl-form input,.nl-form button{width:100%;padding:15px 16px;font-size:0.9rem;}
+
+      #recently-viewed{padding:8px 12px;}
+      .rv-label{font-size:0.55rem;}
+      .rv-name{font-size:0.7rem;}
+      .rv-tag{font-size:0.58rem;}
+      .rv-card{padding:6px 10px;gap:6px;}
+
+      #chat-fab{bottom:76px;right:14px;width:44px;height:44px;font-size:1.1rem;}
+      .chat-window{right:6px;left:6px;width:auto;bottom:132px;}
+      .chat-msgs{height:180px;}
+      .msg{font-size:0.8rem;}
+
+      .overlay{padding:0 8px;}
+      .lb-inner{width:100%;max-height:88vh;}
+      .lb-img-area{height:160px;font-size:4rem;}
+      .lb-body{padding:16px 16px 20px;}
+      .lb-body h3{font-size:1.2rem;}
+      .lb-body p{font-size:0.85rem;}
+      .lb-meta{flex-wrap:wrap;gap:8px;font-size:0.75rem;}
+      .lb-actions{flex-direction:column;gap:8px;}
+      .lb-btn-p,.lb-btn-o{width:100%;text-align:center;padding:12px;}
+
+      footer{flex-direction:column;gap:18px;text-align:center;padding:36px 16px;}
+      .footer-links{flex-wrap:wrap;justify-content:center;gap:14px;}
+      .footer-logo{font-size:1.2rem;}
+
+      #toast{right:10px;left:10px;text-align:center;font-size:0.75rem;padding:12px;bottom:76px;}
+      #btt{bottom:18px;right:14px;width:42px;height:42px;font-size:1rem;}
+      .fav-panel{width:100%;right:-100%;}
+      .fav-panel.open{right:0;}
+    }
+
+    @media(max-width:420px){
+      .hero h1{font-size:2rem;}
+      .section h2,.rotw h2,.newsletter h2{font-size:1.65rem;}
+      .tips-section h2{font-size:1.65rem;color:var(--cream);}
+      .cd-box{min-width:46px;padding:8px 6px;}
+      .cd-num{font-size:1.3rem;}
+      .about-image{height:160px;font-size:3rem;}
+      .stat-num{font-size:1.7rem;}
+      nav{padding:10px 12px;}
+      .nav-logo{font-size:1.2rem;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="progress"></div>
+
+<!-- SEASONAL BANNER -->
+<div id="seasonal-banner" class="seasonal-banner">
+  <span class="seasonal-text">🌾 <em>Autumn Baking Season</em> is here — Try our new Spiced Apple Tarte Tatin &amp; Pumpkin Brioche recipes this week!</span>
+  <button class="seasonal-close" onclick="document.getElementById('seasonal-banner').style.display='none'">✕</button>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Whisk &amp; Co</div>
+  <ul class="nav-links">
+    <li><a href="#about"        data-s="about">About</a></li>
+    <li><a href="#recipes"      data-s="recipes">Recipes</a></li>
+    <li><a href="#rotw"         data-s="rotw">This Week</a></li>
+    <li><a href="#converter"    data-s="converter">Converter</a></li>
+    <li><a href="#tips"         data-s="tips">Tips</a></li>
+    <li><a href="#testimonials" data-s="testimonials">Reviews</a></li>
+    <li><a href="#faq"          data-s="faq">FAQ</a></li>
+    <li><a href="#newsletter"   data-s="newsletter">Newsletter</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="toggleDark()">🌙 Dark</button>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about"        onclick="toggleMenu()">About</a>
+  <a href="#recipes"      onclick="toggleMenu()">Recipes</a>
+  <a href="#rotw"         onclick="toggleMenu()">This Week</a>
+  <a href="#converter"    onclick="toggleMenu()">Converter</a>
+  <a href="#tips"         onclick="toggleMenu()">Tips</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+  <a href="#faq"          onclick="toggleMenu()">FAQ</a>
+  <a href="#newsletter"   onclick="toggleMenu()">Newsletter</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Artisan Baking Studio</p>
+    <h1>Bake with <em>Soul</em> &amp; Flour</h1>
+    <p class="hero-desc">From crusty sourdough loaves to silky pastry creams — discover recipes, techniques, and the joy of making everything by hand.</p>
+    <div class="hero-btns">
+      <a href="#recipes" class="btn-primary">Explore Recipes</a>
+      <a href="#tips" class="btn-outline">Baking Tips</a>
+    </div>
+  </div>
+  <div class="hero-visual"><div class="hero-circle">🍞</div></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">Sourdough</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Croissants</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Cinnamon Rolls</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Banana Bread</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Tarts &amp; Pies</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Focaccia</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Macarons</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Brioche</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Sourdough</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Croissants</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Cinnamon Rolls</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Banana Bread</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Tarts &amp; Pies</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Focaccia</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Macarons</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Brioche</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="countdown-bar">
+  <span class="cd-label">✦ Next Recipe Drop</span>
+  <div class="cd-boxes">
+    <div class="cd-box"><span class="cd-num" id="cd-d">00</span><span class="cd-unit">Days</span></div>
+    <span class="cd-sep">:</span>
+    <div class="cd-box"><span class="cd-num" id="cd-h">00</span><span class="cd-unit">Hrs</span></div>
+    <span class="cd-sep">:</span>
+    <div class="cd-box"><span class="cd-num" id="cd-m">00</span><span class="cd-unit">Min</span></div>
+    <span class="cd-sep">:</span>
+    <div class="cd-box"><span class="cd-num" id="cd-s">00</span><span class="cd-unit">Sec</span></div>
+  </div>
+  <span class="cd-recipe-text">Upcoming: <em>Earl Grey Chiffon Cake</em> — Every Friday</span>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p class="section-label">Our Story</p>
+      <h2>Where Patience Meets Passion</h2>
+      <p>Whisk &amp; Co was born from a simple belief: that the best baked goods come from understanding ingredients, trusting the process, and baking with love. Every recipe has been tested dozens of times in a real home kitchen.</p>
+      <p>Whether you're a first-time baker or a seasoned pro, you'll find recipes that challenge and inspire — alongside the science and technique to help you succeed every single time.</p>
+      <div class="about-stats">
+        <div><div class="stat-num" data-target="200" data-suffix="+">0+</div><div class="stat-label">Tested Recipes</div></div>
+        <div><div class="stat-num" data-target="15" data-suffix="k">0k</div><div class="stat-label">Happy Bakers</div></div>
+        <div><div class="stat-num" data-target="8" data-suffix=" yrs">0 yrs</div><div class="stat-label">Of Baking</div></div>
+      </div>
+    </div>
+    <div class="about-image reveal" onclick="openLb('about')">🥐</div>
+  </div>
+</section>
+
+<!-- RECIPES -->
+<section class="section recipes-section" id="recipes">
+  <div class="recipes-header reveal">
+    <p class="section-label">Fresh from the Oven</p>
+    <h2>Featured Recipes</h2>
+  </div>
+  <div class="search-row reveal">
+    <div class="search-box">
+      <input type="text" id="srch" placeholder="Search recipes…" oninput="filterAll()"/>
+    </div>
+  </div>
+  <div class="filter-tabs reveal">
+    <button class="filter-tab active" onclick="setTab(this,'all')">All</button>
+    <button class="filter-tab" onclick="setTab(this,'bread')">Bread</button>
+    <button class="filter-tab" onclick="setTab(this,'pastry')">Pastry</button>
+    <button class="filter-tab" onclick="setTab(this,'cake')">Cake</button>
+    <button class="filter-tab" onclick="setTab(this,'dessert')">Dessert</button>
+    <button class="filter-tab" onclick="setTab(this,'enriched')">Enriched</button>
+  </div>
+  <div class="recipes-grid" id="rgrid">
+
+    <div class="recipe-card reveal" data-cat="bread" data-name="classic sourdough boule" data-rid="0">
+      <button class="fav-btn" onclick="toggleFav(this,0)" title="Save favourite">♡</button>
+      <div class="recipe-img r1" onclick="openLb(0)">🍞</div>
+      <div class="recipe-body">
+        <div class="recipe-tag">Bread <span class="read-time">📖 8 min read</span></div>
+        <h3>Classic Sourdough Boule</h3>
+        <p>A perfectly crusty sourdough with a chewy, open crumb. Requires a starter and patience — but worth every hour.</p>
+        <div class="recipe-meta"><span>⏱ 18 hrs</span><span>⭐ Advanced</span><span>🔥 240°C</span></div>
+        <div class="diff-label">Difficulty</div>
+        <div class="diff-track"><div class="diff-fill" style="width:80%"></div></div>
+        <div class="stars-row"><div class="stars" data-rid="0"><span data-v="1" class="lit">★</span><span data-v="2" class="lit">★</span><span data-v="3" class="lit">★</span><span data-v="4" class="lit">★</span><span data-v="5" class="lit">★</span></div><span class="rating-txt">(4.8 · 124)</span></div>
+        <div class="card-actions">
+          <button class="card-btn cbp" onclick="openLb(0)">👁 View</button>
+          <button class="card-btn cbo" onclick="printR(0)">🖨️ Print</button>
+          <button class="card-btn cbc" onclick="shareRecipe(0)">↗ Share</button>
+        </div>
+        <div class="share-row" id="share-0" style="display:none;">
+          <span class="share-lbl">Share:</span>
+          <button class="share-btn sb-fb" onclick="shareOn('fb',0)">f</button>
+          <button class="share-btn sb-tw" onclick="shareOn('tw',0)">𝕏</button>
+          <button class="share-btn sb-wa" onclick="shareOn('wa',0)">✆</button>
+          <button class="share-btn sb-lk" onclick="shareOn('lk',0)">in</button>
+          <button class="share-btn sb-cp" onclick="copyLink(0)">🔗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-card reveal" data-cat="pastry" data-name="butter croissants" data-rid="1">
+      <button class="fav-btn" onclick="toggleFav(this,1)" title="Save favourite">♡</button>
+      <div class="recipe-img r2" onclick="openLb(1)">🥧</div>
+      <div class="recipe-body">
+        <div class="recipe-tag">Pastry <span class="read-time">📖 12 min read</span></div>
+        <h3>Butter Croissants</h3>
+        <p>Flaky, golden, laminated layers that shatter at the first bite. Made with European-style butter for maximum flavor.</p>
+        <div class="recipe-meta"><span>⏱ 3 days</span><span>⭐ Expert</span><span>🔥 200°C</span></div>
+        <div class="diff-label">Difficulty</div>
+        <div class="diff-track"><div class="diff-fill" style="width:100%;background:linear-gradient(90deg,#d4826a,#b85a3a)"></div></div>
+        <div class="stars-row"><div class="stars" data-rid="1"><span data-v="1" class="lit">★</span><span data-v="2" class="lit">★</span><span data-v="3" class="lit">★</span><span data-v="4" class="lit">★</span><span data-v="5">★</span></div><span class="rating-txt">(4.3 · 98)</span></div>
+        <div class="card-actions">
+          <button class="card-btn cbp" onclick="openLb(1)">👁 View</button>
+          <button class="card-btn cbo" onclick="printR(1)">🖨️ Print</button>
+          <button class="card-btn cbc" onclick="shareRecipe(1)">↗ Share</button>
+        </div>
+        <div class="share-row" id="share-1" style="display:none;">
+          <span class="share-lbl">Share:</span>
+          <button class="share-btn sb-fb" onclick="shareOn('fb',1)">f</button>
+          <button class="share-btn sb-tw" onclick="shareOn('tw',1)">𝕏</button>
+          <button class="share-btn sb-wa" onclick="shareOn('wa',1)">✆</button>
+          <button class="share-btn sb-lk" onclick="shareOn('lk',1)">in</button>
+          <button class="share-btn sb-cp" onclick="copyLink(1)">🔗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-card reveal" data-cat="cake" data-name="brown butter financiers" data-rid="2">
+      <button class="fav-btn" onclick="toggleFav(this,2)" title="Save favourite">♡</button>
+      <div class="recipe-img r3" onclick="openLb(2)">🍰</div>
+      <div class="recipe-body">
+        <div class="recipe-tag">Cake <span class="read-time">📖 4 min read</span></div>
+        <h3>Brown Butter Financiers</h3>
+        <p>Nutty, crispy-edged French tea cakes made with almond flour and beurre noisette. Ready in under 30 minutes.</p>
+        <div class="recipe-meta"><span>⏱ 30 min</span><span>⭐ Easy</span><span>🔥 190°C</span></div>
+        <div class="diff-label">Difficulty</div>
+        <div class="diff-track"><div class="diff-fill" style="width:30%"></div></div>
+        <div class="stars-row"><div class="stars" data-rid="2"><span data-v="1" class="lit">★</span><span data-v="2" class="lit">★</span><span data-v="3" class="lit">★</span><span data-v="4" class="lit">★</span><span data-v="5" class="lit">★</span></div><span class="rating-txt">(4.9 · 211)</span></div>
+        <div class="card-actions">
+          <button class="card-btn cbp" onclick="openLb(2)">👁 View</button>
+          <button class="card-btn cbo" onclick="printR(2)">🖨️ Print</button>
+          <button class="card-btn cbc" onclick="shareRecipe(2)">↗ Share</button>
+        </div>
+        <div class="share-row" id="share-2" style="display:none;">
+          <span class="share-lbl">Share:</span>
+          <button class="share-btn sb-fb" onclick="shareOn('fb',2)">f</button>
+          <button class="share-btn sb-tw" onclick="shareOn('tw',2)">𝕏</button>
+          <button class="share-btn sb-wa" onclick="shareOn('wa',2)">✆</button>
+          <button class="share-btn sb-lk" onclick="shareOn('lk',2)">in</button>
+          <button class="share-btn sb-cp" onclick="copyLink(2)">🔗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-card reveal" data-cat="dessert" data-name="caramel custard" data-rid="3">
+      <button class="fav-btn" onclick="toggleFav(this,3)" title="Save favourite">♡</button>
+      <div class="recipe-img r4" onclick="openLb(3)">🍮</div>
+      <div class="recipe-body">
+        <div class="recipe-tag">Dessert <span class="read-time">📖 5 min read</span></div>
+        <h3>Caramel Custard</h3>
+        <p>Silky smooth baked custard with a rich golden caramel sauce. A classic French crème caramel that melts in your mouth.</p>
+        <div class="recipe-meta"><span>⏱ 1.5 hrs</span><span>⭐ Easy</span><span>🔥 160°C</span></div>
+        <div class="diff-label">Difficulty</div>
+        <div class="diff-track"><div class="diff-fill" style="width:30%"></div></div>
+        <div class="stars-row"><div class="stars" data-rid="3"><span data-v="1" class="lit">★</span><span data-v="2" class="lit">★</span><span data-v="3" class="lit">★</span><span data-v="4" class="lit">★</span><span data-v="5" class="lit">★</span></div><span class="rating-txt">(5.0 · 76)</span></div>
+        <div class="card-actions">
+          <button class="card-btn cbp" onclick="openLb(3)">👁 View</button>
+          <button class="card-btn cbo" onclick="printR(3)">🖨️ Print</button>
+          <button class="card-btn cbc" onclick="shareRecipe(3)">↗ Share</button>
+        </div>
+        <div class="share-row" id="share-3" style="display:none;">
+          <span class="share-lbl">Share:</span>
+          <button class="share-btn sb-fb" onclick="shareOn('fb',3)">f</button>
+          <button class="share-btn sb-tw" onclick="shareOn('tw',3)">𝕏</button>
+          <button class="share-btn sb-wa" onclick="shareOn('wa',3)">✆</button>
+          <button class="share-btn sb-lk" onclick="shareOn('lk',3)">in</button>
+          <button class="share-btn sb-cp" onclick="copyLink(3)">🔗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-card reveal" data-cat="pastry" data-name="pistachio cream tart" data-rid="4">
+      <button class="fav-btn" onclick="toggleFav(this,4)" title="Save favourite">♡</button>
+      <div class="recipe-img r5" onclick="openLb(4)">🧁</div>
+      <div class="recipe-body">
+        <div class="recipe-tag">Pastry <span class="read-time">📖 7 min read</span></div>
+        <h3>Pistachio Cream Tart</h3>
+        <p>Crisp pâte sucrée shell filled with silky pistachio frangipane and topped with whipped mascarpone.</p>
+        <div class="recipe-meta"><span>⏱ 2.5 hrs</span><span>⭐ Intermediate</span><span>🔥 175°C</span></div>
+        <div class="diff-label">Difficulty</div>
+        <div class="diff-track"><div class="diff-fill" style="width:60%"></div></div>
+        <div class="stars-row"><div class="stars" data-rid="4"><span data-v="1" class="lit">★</span><span data-v="2" class="lit">★</span><span data-v="3" class="lit">★</span><span data-v="4" class="lit">★</span><span data-v="5">★</span></div><span class="rating-txt">(4.5 · 89)</span></div>
+        <div class="card-actions">
+          <button class="card-btn cbp" onclick="openLb(4)">👁 View</button>
+          <button class="card-btn cbo" onclick="printR(4)">🖨️ Print</button>
+          <button class="card-btn cbc" onclick="shareRecipe(4)">↗ Share</button>
+        </div>
+        <div class="share-row" id="share-4" style="display:none;">
+          <span class="share-lbl">Share:</span>
+          <button class="share-btn sb-fb" onclick="shareOn('fb',4)">f</button>
+          <button class="share-btn sb-tw" onclick="shareOn('tw',4)">𝕏</button>
+          <button class="share-btn sb-wa" onclick="shareOn('wa',4)">✆</button>
+          <button class="share-btn sb-lk" onclick="shareOn('lk',4)">in</button>
+          <button class="share-btn sb-cp" onclick="copyLink(4)">🔗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-card reveal" data-cat="enriched" data-name="cardamom cinnamon rolls" data-rid="5">
+      <button class="fav-btn" onclick="toggleFav(this,5)" title="Save favourite">♡</button>
+      <div class="recipe-img r6" onclick="openLb(5)">🍩</div>
+      <div class="recipe-body">
+        <div class="recipe-tag">Enriched <span class="read-time">📖 6 min read</span></div>
+        <h3>Cardamom Cinnamon Rolls</h3>
+        <p>Pillowy brioche-style rolls swirled with cardamom-spiced brown sugar and drizzled with cream cheese glaze.</p>
+        <div class="recipe-meta"><span>⏱ 3 hrs</span><span>⭐ Intermediate</span><span>🔥 180°C</span></div>
+        <div class="diff-label">Difficulty</div>
+        <div class="diff-track"><div class="diff-fill" style="width:60%"></div></div>
+        <div class="stars-row"><div class="stars" data-rid="5"><span data-v="1" class="lit">★</span><span data-v="2" class="lit">★</span><span data-v="3" class="lit">★</span><span data-v="4" class="lit">★</span><span data-v="5" class="lit">★</span></div><span class="rating-txt">(4.7 · 153)</span></div>
+        <div class="card-actions">
+          <button class="card-btn cbp" onclick="openLb(5)">👁 View</button>
+          <button class="card-btn cbo" onclick="printR(5)">🖨️ Print</button>
+          <button class="card-btn cbc" onclick="shareRecipe(5)">↗ Share</button>
+        </div>
+        <div class="share-row" id="share-5" style="display:none;">
+          <span class="share-lbl">Share:</span>
+          <button class="share-btn sb-fb" onclick="shareOn('fb',5)">f</button>
+          <button class="share-btn sb-tw" onclick="shareOn('tw',5)">𝕏</button>
+          <button class="share-btn sb-wa" onclick="shareOn('wa',5)">✆</button>
+          <button class="share-btn sb-lk" onclick="shareOn('lk',5)">in</button>
+          <button class="share-btn sb-cp" onclick="copyLink(5)">🔗</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RECIPE OF THE WEEK -->
+<section class="rotw" id="rotw">
+  <div class="rotw-inner">
+    <div class="reveal">
+      <p class="rotw-badge">✦ Recipe of the Week</p>
+      <h2>Earl Grey Chiffon Cake</h2>
+      <p>Impossibly light and fragrant — this chiffon cake is infused with brewed Earl Grey tea and finished with a honey-citrus glaze. The bergamot aroma fills your kitchen the moment it hits the oven.</p>
+      <div class="rotw-meta"><span>⏱ 1.5 hrs</span><span>⭐ Intermediate</span><span>🔥 170°C</span><span>📖 6 min read</span></div>
+      <div class="rotw-ing"><h4>Key Ingredients</h4><ul><li>Earl Grey Tea</li><li>Cake Flour</li><li>Egg Yolks</li><li>Meringue</li><li>Bergamot Zest</li><li>Honey</li></ul></div>
+      <a href="#newsletter" class="btn-primary">Get the Full Recipe ✦</a>
+    </div>
+    <div class="rotw-img reveal">🍰</div>
+  </div>
+</section>
+
+<!-- BAKING UNIT CONVERTER -->
+<section class="converter-section" id="converter">
+  <p class="section-label">Kitchen Tools</p>
+  <h2>Baking Unit Converter</h2>
+  <div class="converter-box reveal">
+    <div class="conv-tabs">
+      <button class="conv-tab active" onclick="setConvTab(this,'weight')">Weight</button>
+      <button class="conv-tab" onclick="setConvTab(this,'volume')">Volume</button>
+      <button class="conv-tab" onclick="setConvTab(this,'temp')">Temperature</button>
+      <button class="conv-tab" onclick="setConvTab(this,'cups')">Cups → Grams</button>
+    </div>
+    <div id="conv-weight">
+      <div class="conv-row">
+        <div class="conv-group"><label>Amount</label><input type="number" id="w-in" placeholder="e.g. 250" oninput="convertWeight()"/></div>
+        <div class="conv-group"><label>From</label><select id="w-from" onchange="convertWeight()"><option value="g">Grams (g)</option><option value="kg">Kilograms (kg)</option><option value="oz">Ounces (oz)</option><option value="lb">Pounds (lb)</option></select></div>
+        <div class="conv-arrow">→</div>
+        <div class="conv-group"><label>To</label><select id="w-to" onchange="convertWeight()"><option value="oz">Ounces (oz)</option><option value="g">Grams (g)</option><option value="kg">Kilograms (kg)</option><option value="lb">Pounds (lb)</option></select></div>
+      </div>
+      <div class="conv-result" id="w-result"><span>—</span></div>
+    </div>
+    <div id="conv-volume" style="display:none;">
+      <div class="conv-row">
+        <div class="conv-group"><label>Amount</label><input type="number" id="v-in" placeholder="e.g. 240" oninput="convertVolume()"/></div>
+        <div class="conv-group"><label>From</label><select id="v-from" onchange="convertVolume()"><option value="ml">Millilitres (ml)</option><option value="l">Litres (L)</option><option value="tsp">Teaspoons</option><option value="tbsp">Tablespoons</option><option value="cup">Cups</option><option value="floz">Fl. Oz</option></select></div>
+        <div class="conv-arrow">→</div>
+        <div class="conv-group"><label>To</label><select id="v-to" onchange="convertVolume()"><option value="cup">Cups</option><option value="ml">Millilitres (ml)</option><option value="l">Litres (L)</option><option value="tsp">Teaspoons</option><option value="tbsp">Tablespoons</option><option value="floz">Fl. Oz</option></select></div>
+      </div>
+      <div class="conv-result" id="v-result"><span>—</span></div>
+    </div>
+    <div id="conv-temp" style="display:none;">
+      <div class="conv-row">
+        <div class="conv-group"><label>Temperature</label><input type="number" id="t-in" placeholder="e.g. 180" oninput="convertTemp()"/></div>
+        <div class="conv-group"><label>From</label><select id="t-from" onchange="convertTemp()"><option value="c">Celsius (°C)</option><option value="f">Fahrenheit (°F)</option></select></div>
+        <div class="conv-arrow">→</div>
+        <div class="conv-group"><label>To</label><select id="t-to" onchange="convertTemp()"><option value="f">Fahrenheit (°F)</option><option value="c">Celsius (°C)</option></select></div>
+      </div>
+      <div class="conv-result" id="t-result"><span>—</span></div>
+    </div>
+    <div id="conv-cups" style="display:none;">
+      <div class="conv-row">
+        <div class="conv-group"><label>Cups</label><input type="number" id="c-in" placeholder="e.g. 2" oninput="convertCups()"/></div>
+        <div class="conv-group"><label>Ingredient</label><select id="c-ing" onchange="convertCups()">
+          <option value="flour">All-purpose Flour</option>
+          <option value="bflour">Bread Flour</option>
+          <option value="sugar">White Sugar</option>
+          <option value="bsugar">Brown Sugar</option>
+          <option value="butter">Butter</option>
+          <option value="milk">Milk</option>
+          <option value="honey">Honey</option>
+          <option value="oats">Rolled Oats</option>
+          <option value="cocoa">Cocoa Powder</option>
+          <option value="almond">Almond Flour</option>
+        </select></div>
+        <div class="conv-arrow">→</div>
+        <div class="conv-group" style="justify-content:flex-end;"><label>&nbsp;</label><div class="conv-result" id="c-result" style="margin:0;"><span>—</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="tips-section section" id="tips">
+  <div style="text-align:center;margin-bottom:8px;">
+    <p class="section-label">Baker's Wisdom</p>
+    <h2>Essential Baking Tips</h2>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card reveal"><div class="tip-icon">⚖️</div><h4>Always Weigh Ingredients</h4><p>Volume measurements are wildly inconsistent. A digital scale is the single most impactful tool a baker can own — especially for bread and pastry.</p></div>
+    <div class="tip-card reveal"><div class="tip-icon">🌡️</div><h4>Temperature is Everything</h4><p>Butter too cold? Pastry tears. Eggs too cold? Cakes curdle. Room temperature ingredients integrate smoothly and produce better textures.</p></div>
+    <div class="tip-card reveal"><div class="tip-icon">🕐</div><h4>Don't Rush the Proof</h4><p>Yeast doughs develop flavor and structure over time. A slow overnight cold proof almost always beats a rushed 1-hour rise on the counter.</p></div>
+    <div class="tip-card reveal"><div class="tip-icon">🔥</div><h4>Know Your Oven</h4><p>Most ovens run hot or cold by 10–25°C. Get an oven thermometer, learn your hot spots, and rotate your pans halfway through baking.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials-section" id="testimonials">
+  <div class="t-header reveal">
+    <p class="section-label">What Bakers Say</p>
+    <h2>Loved by Home Bakers</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal"><div class="t-stars">★★★★★</div><p class="t-quote">"The sourdough recipe completely changed the way I bake. My loaves finally have that open crumb I'd been chasing for two years."</p><div class="t-divider"></div><div class="t-name">Priya Ramesh</div><div class="t-role">Home Baker · Chennai</div></div>
+    <div class="testimonial-card reveal"><div class="t-stars">★★★★★</div><p class="t-quote">"I attempted croissants three times before finding Whisk &amp; Co's guide. On my fourth try they finally shattered the way they're supposed to."</p><div class="t-divider"></div><div class="t-name">Arun Krishnan</div><div class="t-role">Pastry Enthusiast · Bangalore</div></div>
+    <div class="testimonial-card reveal"><div class="t-stars">★★★★★</div><p class="t-quote">"The caramel custard recipe is absolutely flawless. It came out perfectly on the first try — silky, golden and just the right amount of wobble."</p><div class="t-divider"></div><div class="t-name">Meera Nair</div><div class="t-role">Food Blogger · Mumbai</div></div>
+    <div class="testimonial-card reveal"><div class="t-stars">★★★★★</div><p class="t-quote">"Whisk &amp; Co taught me that baking is a science as much as an art. The technique notes make all the difference for a beginner like me."</p><div class="t-divider"></div><div class="t-name">Kavya Suresh</div><div class="t-role">Beginner Baker · Coimbatore</div></div>
+    <div class="testimonial-card reveal"><div class="t-stars">★★★★★</div><p class="t-quote">"The financiers recipe is my go-to whenever I need something impressive in under 30 minutes. Brown butter makes everything better."</p><div class="t-divider"></div><div class="t-name">Divya Menon</div><div class="t-role">Café Owner · Kochi</div></div>
+    <div class="testimonial-card reveal"><div class="t-stars">★★★★★</div><p class="t-quote">"The cinnamon rolls recipe is genuinely the best I've ever made. The cardamom addition is genius. My family asks for these every weekend."</p><div class="t-divider"></div><div class="t-name">Ananya Iyer</div><div class="t-role">Home Baker · Hyderabad</div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section" id="faq">
+  <p class="section-label">Got Questions?</p>
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-grid">
+    <div class="faq-item reveal"><button class="faq-question" onclick="toggleFaq(this)">Do I need special equipment to start baking?<span class="faq-icon">+</span></button><div class="faq-answer">A digital kitchen scale, a mixing bowl, and a standard oven are all you truly need to start. A Dutch oven is helpful for bread but not essential for most recipes on this site.</div></div>
+    <div class="faq-item reveal"><button class="faq-question" onclick="toggleFaq(this)">How do I know if my sourdough starter is ready?<span class="faq-icon">+</span></button><div class="faq-answer">A healthy starter doubles in size within 4–8 hours of feeding, has lots of bubbles, and smells pleasantly tangy. The float test is a reliable quick check — drop a spoonful in water; if it floats, it's ready.</div></div>
+    <div class="faq-item reveal"><button class="faq-question" onclick="toggleFaq(this)">Why did my croissants not get flaky layers?<span class="faq-icon">+</span></button><div class="faq-answer">The most common cause is butter that was too warm during lamination, causing it to absorb into the dough rather than create separate layers. Always keep butter cold and work quickly in a cool kitchen.</div></div>
+    <div class="faq-item reveal"><button class="faq-question" onclick="toggleFaq(this)">Can I substitute bread flour with all-purpose flour?<span class="faq-icon">+</span></button><div class="faq-answer">You can, but bread flour has higher protein content (12–14%) which creates more gluten and gives bread its chewy structure. All-purpose flour will produce a slightly softer, less chewy result.</div></div>
+    <div class="faq-item reveal"><button class="faq-question" onclick="toggleFaq(this)">How do I store baked goods to keep them fresh?<span class="faq-icon">+</span></button><div class="faq-answer">Bread keeps best at room temperature wrapped in a cloth or paper bag — never plastic, as it traps moisture. Pastries and cakes should be stored in an airtight container in a cool place.</div></div>
+    <div class="faq-item reveal"><button class="faq-question" onclick="toggleFaq(this)">Are new recipes really posted every Friday?<span class="faq-icon">+</span></button><div class="faq-answer">Yes! Every Friday a new tested recipe is published and sent to newsletter subscribers. Subscribe below to never miss a drop — and get exclusive baking tips in between.</div></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="newsletter">
+  <p class="section-label">Stay in the Loop</p>
+  <h2>Weekly Recipes &amp; Tips</h2>
+  <p>Join 15,000+ bakers. New recipes every Friday, straight to your inbox.</p>
+  <div class="nl-form">
+    <input type="email" id="nl-email" placeholder="your@email.com"/>
+    <button type="button" onclick="subscribe()">Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Whisk &amp; Co</div>
+    <p>© 2026 Whisk &amp; Co. All rights reserved.</p>
+  </div>
+  <div class="footer-links">
+    <a href="#">Recipes</a><a href="#">About</a><a href="#">Contact</a><a href="#">Privacy</a>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- FLOATING CHAT -->
+<button id="chat-fab" onclick="toggleChat()" title="Ask a Baker">💬</button>
+<div class="chat-window" id="chat-win">
+  <div class="chat-header">
+    <span>🍞 Ask a Baker</span>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-msgs" id="chat-msgs">
+    <div class="msg msg-bot">Hello! 👋 I'm your Whisk &amp; Co baking assistant. Ask me anything — sourdough hydration, substitutions, baking temperatures, you name it!</div>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-input" placeholder="Ask a baking question…" onkeydown="if(event.key==='Enter')sendChat()"/>
+    <button onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="overlay" id="lightbox" onclick="closeLbOutside(event)">
+  <button class="lb-close" onclick="closeLb()">✕</button>
+  <div class="lb-inner">
+    <div class="lb-img-area" id="lb-img"></div>
+    <div class="lb-body">
+      <div class="lb-tag" id="lb-tag"></div>
+      <h3 id="lb-title"></h3>
+      <p id="lb-desc"></p>
+      <div class="lb-meta" id="lb-meta"></div>
+      <div class="checklist-section" id="lb-checklist"></div>
+      <div class="lb-actions" style="margin-top:16px;">
+        <button class="lb-btn-p" id="lb-print">🖨️ Print</button>
+        <button class="lb-btn-o" onclick="closeLb()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RECENTLY VIEWED BAR -->
+<div id="recently-viewed">
+  <span class="rv-label">👁 Recently Viewed</span>
+  <div class="rv-cards" id="rv-cards"></div>
+  <button class="rv-close" onclick="document.getElementById('recently-viewed').classList.remove('show')">✕</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+// ── DATA ──
+const R = [
+  {e:'🍞',bg:'linear-gradient(135deg,#f5deb3,#deb887)',tag:'Bread',   title:'Classic Sourdough Boule',  desc:'A perfectly crusty sourdough with a chewy, open crumb. Requires a starter and patience — but worth every hour.',             time:'18 hrs',  diff:'Advanced',     temp:'240°C',
+   ing:['500g Bread Flour','375ml Water','100g Sourdough Starter','10g Salt']},
+  {e:'🥧',bg:'linear-gradient(135deg,#ffe4cc,#ffb88a)',tag:'Pastry',  title:'Butter Croissants',        desc:'Flaky, golden, laminated layers that shatter at the first bite. Made with European-style butter for maximum flavor.',        time:'3 days',  diff:'Expert',       temp:'200°C',
+   ing:['500g Strong Flour','280g Cold Butter','10g Yeast','10g Salt','50g Sugar','300ml Milk']},
+  {e:'🍰',bg:'linear-gradient(135deg,#f0e6d3,#c8a06e)',tag:'Cake',    title:'Brown Butter Financiers',  desc:'Nutty, crispy-edged French tea cakes made with almond flour and beurre noisette. Ready in under 30 minutes.',                 time:'30 min',  diff:'Easy',         temp:'190°C',
+   ing:['120g Butter','120g Icing Sugar','60g Almond Flour','40g Plain Flour','4 Egg Whites']},
+  {e:'🍮',bg:'linear-gradient(135deg,#ffd9d9,#e8a0a0)',tag:'Dessert', title:'Caramel Custard',          desc:'Silky smooth baked custard with a rich golden caramel sauce. A classic French crème caramel that melts in your mouth.',     time:'1.5 hrs', diff:'Easy',         temp:'160°C',
+   ing:['200g Sugar (caramel)','500ml Milk','4 Eggs','2 Egg Yolks','80g Sugar','1 tsp Vanilla']},
+  {e:'🧁',bg:'linear-gradient(135deg,#e8f4d9,#b8d48e)',tag:'Pastry',  title:'Pistachio Cream Tart',     desc:'Crisp pâte sucrée shell filled with silky pistachio frangipane and topped with whipped mascarpone.',                         time:'2.5 hrs', diff:'Intermediate', temp:'175°C',
+   ing:['200g Plain Flour','100g Butter','60g Icing Sugar','120g Pistachio Paste','2 Eggs','150g Mascarpone']},
+  {e:'🍩',bg:'linear-gradient(135deg,#ffe8b0,#f5c842)',tag:'Enriched',title:'Cardamom Cinnamon Rolls',  desc:'Pillowy brioche-style rolls swirled with cardamom-spiced brown sugar and drizzled with cream cheese glaze.',                 time:'3 hrs',   diff:'Intermediate', temp:'180°C',
+   ing:['500g Strong Flour','7g Yeast','250ml Warm Milk','80g Butter','100g Brown Sugar','2 tsp Cardamom','150g Cream Cheese']},
+];
+
+// ── SCROLL ──
+let countersDone=false;
+window.addEventListener('scroll',()=>{
+  const el=document.documentElement;
+  const pct=el.scrollTop/(el.scrollHeight-el.clientHeight)*100;
+  document.getElementById('progress').style.width=pct+'%';
+  document.getElementById('nav').classList.toggle('scrolled',el.scrollTop>60);
+  document.getElementById('btt').classList.toggle('show',el.scrollTop>400);
+  document.querySelectorAll('section[id],div[id]').forEach(s=>{
+    if(el.scrollTop>=s.offsetTop-130)
+      document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.s===s.id));
+  });
+  if(!countersDone){
+    const nums=document.querySelectorAll('.stat-num[data-target]');
+    if(nums.length&&nums[0].getBoundingClientRect().top<window.innerHeight){
+      countersDone=true;
+      nums.forEach(el=>{const t=+el.dataset.target,s=el.dataset.suffix;let c=0;const step=t/60;const ti=setInterval(()=>{c=Math.min(c+step,t);el.textContent=Math.round(c)+s;if(c>=t)clearInterval(ti);},18);});
+    }
+  }
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>{
+    if(el.getBoundingClientRect().top<window.innerHeight-60)el.classList.add('visible');
+  });
+});
+
+// ── COUNTDOWN ──
+function nextFri(){const n=new Date(),d=(5-n.getDay()+7)%7||7,f=new Date(n);f.setDate(n.getDate()+d);f.setHours(9,0,0,0);return f;}
+function tick(){const diff=nextFri()-new Date(),pad=v=>String(Math.floor(v)).padStart(2,'0');
+  document.getElementById('cd-d').textContent=pad(diff/86400000);
+  document.getElementById('cd-h').textContent=pad((diff%86400000)/3600000);
+  document.getElementById('cd-m').textContent=pad((diff%3600000)/60000);
+  document.getElementById('cd-s').textContent=pad((diff%60000)/1000);}
+tick();setInterval(tick,1000);
+
+// ── DARK MODE ──
+function toggleDark(){
+  document.body.classList.toggle('dark');
+  document.querySelector('#nav .nav-btn').textContent=document.body.classList.contains('dark')?'☀️ Light':'🌙 Dark';
+  toast('Theme changed ✓');
+}
+
+// ── FILTER + SEARCH ──
+let activeTab='all';
+function setTab(btn,cat){document.querySelectorAll('.filter-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');activeTab=cat;filterAll();}
+function filterAll(){const q=document.getElementById('srch').value.toLowerCase();document.querySelectorAll('#rgrid .recipe-card').forEach(c=>{const m=(activeTab==='all'||c.dataset.cat===activeTab)&&c.dataset.name.includes(q);c.classList.toggle('hidden',!m);});}
+
+// ── STARS ──
+document.querySelectorAll('.stars').forEach(w=>{
+  const ss=[...w.querySelectorAll('span')];
+  ss.forEach(s=>{
+    s.addEventListener('mouseenter',()=>ss.forEach(x=>x.classList.toggle('lit',+x.dataset.v<=+s.dataset.v)));
+    s.addEventListener('mouseleave',()=>ss.forEach(x=>{x.classList.remove('lit');if(+x.dataset.v<=(w.dataset.saved||0))x.classList.add('lit');}));
+    s.addEventListener('click',()=>{const v=+s.dataset.v;w.dataset.saved=v;ss.forEach(x=>x.classList.toggle('lit',+x.dataset.v<=v));toast(`Rated ${v} ★ — thank you! 🙏`);});
+  });
+});
+
+// ── FAVOURITES ──
+const favs=new Set();
+function toggleFav(btn,idx){
+  if(favs.has(idx)){favs.delete(idx);btn.classList.remove('saved');btn.textContent='♡';toast('Removed from favourites');}
+  else{favs.add(idx);btn.classList.add('saved');btn.textContent='♥';toast(`${R[idx].title} saved to favourites ❤️`);}
+}
+
+// ── LIGHTBOX ──
+function openLb(idx){
+  trackView(idx);
+  const lb=document.getElementById('lightbox');
+  if(idx==='about'){
+    document.getElementById('lb-img').style.background='linear-gradient(135deg,#f5e6d0,#e8c97a)';
+    document.getElementById('lb-img').innerHTML='<span style="font-size:7rem">🥐</span>';
+    document.getElementById('lb-tag').textContent='About Us';
+    document.getElementById('lb-title').textContent='Whisk & Co Kitchen';
+    document.getElementById('lb-desc').textContent='Born from a love of flour, butter, and patience — every recipe is made by hand and tested until perfect.';
+    document.getElementById('lb-meta').innerHTML='';
+    document.getElementById('lb-checklist').innerHTML='';
+    document.getElementById('lb-print').onclick=()=>{closeLb();window.print();};
+  } else {
+    const r=R[idx];
+    document.getElementById('lb-img').style.background=r.bg;
+    document.getElementById('lb-img').innerHTML=`<span style="font-size:7rem">${r.e}</span>`;
+    document.getElementById('lb-tag').textContent=r.tag;
+    document.getElementById('lb-title').textContent=r.title;
+    document.getElementById('lb-desc').textContent=r.desc;
+    document.getElementById('lb-meta').innerHTML=`<span>⏱ ${r.time}</span><span>⭐ ${r.diff}</span><span>🔥 ${r.temp}</span>`;
+    // Ingredients Checklist
+    const cl=document.getElementById('lb-checklist');
+    cl.innerHTML=`<h4>Ingredients Checklist</h4><div class="checklist-items">${r.ing.map((ing,i)=>`<label><input type="checkbox" id="ci${idx}-${i}"/><span>${ing}</span></label>`).join('')}</div>`;
+    document.getElementById('lb-print').onclick=()=>printR(idx);
+  }
+  lb.classList.add('open');document.body.style.overflow='hidden';
+}
+function closeLb(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';}
+function closeLbOutside(e){if(e.target===document.getElementById('lightbox'))closeLb();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+
+// ── MOBILE MENU ──
+function toggleMenu(){
+  document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('mobile-menu').classList.toggle('open');
+  document.body.style.overflow=document.getElementById('mobile-menu').classList.contains('open')?'hidden':'';
+}
+
+// ── RECENTLY VIEWED ──
+const recentlyViewed=[];
+function trackView(idx){
+  if(idx==='about')return;
+  if(!recentlyViewed.includes(idx)){
+    recentlyViewed.unshift(idx);
+    if(recentlyViewed.length>5)recentlyViewed.pop();
+    renderRecentlyViewed();
+  }
+  const rv=document.getElementById('recently-viewed');
+  rv.classList.add('show');
+}
+function renderRecentlyViewed(){
+  const container=document.getElementById('rv-cards');
+  container.innerHTML=recentlyViewed.map(idx=>`
+    <div class="rv-card" onclick="openLb(${idx})">
+      <span class="rv-emoji">${R[idx].e}</span>
+      <div class="rv-info">
+        <span class="rv-name">${R[idx].title}</span>
+        <span class="rv-tag">${R[idx].tag}</span>
+      </div>
+    </div>`).join('');
+}
+
+// ── PRINT (styled recipe card) ──
+function printR(idx){
+  const r=R[idx];
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>${r.title} — Whisk & Co</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* Fallback fonts if Google Fonts fail to load */
+    body { font-family: 'Lato', Arial, sans-serif; }
+    h1,h2,h3,.nav-logo,.footer-logo { font-family: 'Playfair Display', Georgia, serif; }
+  </style>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Lato',sans-serif;background:#fff;color:#2c1a0e;max-width:680px;margin:0 auto;padding:0;}
+    /* Header band */
+    .card-header{background:linear-gradient(135deg,#3e1f00,#7a4a1e);padding:36px 40px;display:flex;align-items:center;gap:28px;}
+    .card-emoji{font-size:5rem;width:100px;height:100px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .card-header-text h1{font-family:'Playfair Display',serif;font-size:2rem;color:#fff;margin-bottom:6px;line-height:1.2;}
+    .tag{font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:#e8a840;font-weight:700;margin-bottom:10px;display:block;}
+    .meta-row{display:flex;gap:20px;flex-wrap:wrap;}
+    .meta-pill{background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);padding:5px 14px;font-size:0.78rem;border-radius:2px;}
+    /* Body */
+    .card-body{padding:36px 40px;}
+    .section-title{font-size:0.68rem;letter-spacing:3px;text-transform:uppercase;color:#c47c2b;font-weight:700;margin-bottom:14px;margin-top:28px;padding-bottom:8px;border-bottom:1px solid rgba(196,124,43,0.2);}
+    .desc{font-size:0.95rem;line-height:1.85;color:#8a6a52;margin-bottom:4px;}
+    /* Ingredients */
+    .ing-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;}
+    .ing-item{display:flex;align-items:center;gap:10px;font-size:0.88rem;color:#2c1a0e;padding:8px 12px;background:#fdf6ec;border-left:3px solid #c47c2b;}
+    .ing-check{width:16px;height:16px;border:2px solid #c47c2b;border-radius:2px;flex-shrink:0;}
+    /* Diff bar */
+    .diff-wrap{margin-top:20px;}
+    .diff-bar{height:6px;background:#f0e6d3;border-radius:4px;overflow:hidden;margin-top:6px;}
+    .diff-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#c47c2b,#e8a840);}
+    /* Footer */
+    .card-footer{background:#3e1f00;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;margin-top:0;}
+    .card-footer span{color:rgba(253,246,236,0.6);font-size:0.75rem;}
+    .card-footer strong{color:#e8a840;font-family:'Playfair Display',serif;font-size:1.1rem;}
+    /* Decorative line */
+    .gold-line{height:4px;background:linear-gradient(90deg,#c47c2b,#e8a840,#c47c2b);}
+    @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+  </style></head>
+  <body>
+    <div class="card-header">
+      <div class="card-emoji">${r.e}</div>
+      <div class="card-header-text">
+        <span class="tag">${r.tag} · Whisk & Co</span>
+        <h1>${r.title}</h1>
+        <div class="meta-row">
+          <span class="meta-pill">⏱ ${r.time}</span>
+          <span class="meta-pill">⭐ ${r.diff}</span>
+          <span class="meta-pill">🔥 ${r.temp}</span>
+        </div>
+      </div>
+    </div>
+    <div class="gold-line"></div>
+    <div class="card-body">
+      <div class="section-title">About This Recipe</div>
+      <p class="desc">${r.desc}</p>
+      <div class="section-title">Ingredients</div>
+      <div class="ing-grid">
+        ${r.ing.map(i=>`<div class="ing-item"><div class="ing-check"></div>${i}</div>`).join('')}
+      </div>
+      <div class="section-title">Difficulty</div>
+      <div class="diff-wrap">
+        <span style="font-size:0.82rem;color:#8a6a52;">${r.diff}</span>
+        <div class="diff-bar"><div class="diff-fill" style="width:${{Easy:'30%',Intermediate:'60%',Advanced:'80%',Expert:'100%'}[r.diff]||'50%'}"></div></div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span>© 2026 Whisk & Co · whiskandco.com</span>
+      <strong>Whisk & Co</strong>
+    </div>
+  </body></html>`);
+  w.document.close();w.focus();setTimeout(()=>{w.print();w.close();},600);
+  closeLb();toast('Opening styled recipe card 🖨️');
+}
+
+// ── SHARE ──
+function shareRecipe(idx){
+  document.querySelectorAll('.share-row').forEach(r=>r.style.display='none');
+  const row=document.getElementById('share-'+idx);
+  row.style.display=row.style.display==='flex'?'none':'flex';
+}
+function shareOn(platform,idx){
+  const r=R[idx],url=encodeURIComponent(window.location.href),txt=encodeURIComponent(`Check out this amazing ${r.title} recipe on Whisk & Co!`);
+  const urls={fb:`https://www.facebook.com/sharer/sharer.php?u=${url}`,tw:`https://twitter.com/intent/tweet?text=${txt}&url=${url}`,wa:`https://wa.me/?text=${txt}%20${url}`,lk:`https://www.linkedin.com/shareArticle?mini=true&url=${url}&title=${encodeURIComponent(r.title)}`};
+  window.open(urls[platform],'_blank','width=600,height=400');
+}
+function copyLink(idx){navigator.clipboard.writeText(window.location.href).then(()=>toast('Link copied to clipboard! 🔗'));}
+
+// ── UNIT CONVERTER ──
+function setConvTab(btn,type){
+  document.querySelectorAll('.conv-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  ['weight','volume','temp','cups'].forEach(t=>document.getElementById('conv-'+t).style.display=t===type?'block':'none');
+}
+const wTo={g:1,kg:0.001,oz:0.035274,lb:0.00220462};
+function convertWeight(){const v=+document.getElementById('w-in').value,f=document.getElementById('w-from').value,t=document.getElementById('w-to').value;if(!v){document.getElementById('w-result').innerHTML='<span>—</span>';return;}const r=(v/wTo[f]*wTo[t]);document.getElementById('w-result').innerHTML=`<span>${r.toFixed(4)}</span><small>${t}</small>`;}
+const vTo={ml:1,l:0.001,tsp:0.202884,tbsp:0.067628,cup:0.00422675,floz:0.033814};
+function convertVolume(){const v=+document.getElementById('v-in').value,f=document.getElementById('v-from').value,t=document.getElementById('v-to').value;if(!v){document.getElementById('v-result').innerHTML='<span>—</span>';return;}const r=(v/vTo[f]*vTo[t]);document.getElementById('v-result').innerHTML=`<span>${r.toFixed(4)}</span><small>${t}</small>`;}
+function convertTemp(){const v=+document.getElementById('t-in').value,f=document.getElementById('t-from').value,t=document.getElementById('t-to').value;if(!v&&v!==0){document.getElementById('t-result').innerHTML='<span>—</span>';return;}let r;if(f==='c'&&t==='f')r=v*9/5+32;else if(f==='f'&&t==='c')r=(v-32)*5/9;else r=v;document.getElementById('t-result').innerHTML=`<span>${r.toFixed(1)}</span><small>°${t.toUpperCase()}</small>`;}
+const cupG={flour:125,bflour:130,sugar:200,bsugar:220,butter:227,milk:240,honey:340,oats:90,cocoa:100,almond:96};
+function convertCups(){const v=+document.getElementById('c-in').value,ing=document.getElementById('c-ing').value;if(!v){document.getElementById('c-result').innerHTML='<span>—</span>';return;}const r=v*cupG[ing];document.getElementById('c-result').innerHTML=`<span>${r}g</span><small>grams</small>`;}
+
+// ── FAQ ──
+function toggleFaq(btn){const item=btn.parentElement,open=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));if(!open)item.classList.add('open');}
+
+// ── CHAT ──
+const chatAnswers=[
+  {k:['sourdough','starter','hydration'],a:"For a classic sourdough boule, aim for 70–75% hydration. Feed your starter equal parts flour and water by weight 4–8 hours before baking for peak activity. 🍞"},
+  {k:['croissant','laminate','butter','layers'],a:"The key to croissants is keeping butter below 18°C during lamination. Work fast, chill between folds, and do exactly 27 layers (3 double folds). 🥐"},
+  {k:['custard','caramel','water bath','bain'],a:"Always bake custard in a water bath (bain-marie) at 160°C. The water prevents the edges from cooking too fast. The custard is ready when it has a gentle wobble in the centre. 🍮"},
+  {k:['temperature','oven','preheat'],a:"Always preheat your oven for at least 20 minutes. Most home ovens are 10–25°C off from the dial — invest in an oven thermometer for accuracy! 🌡️"},
+  {k:['flour','substitute','gluten'],a:"For bread, bread flour gives the best structure due to higher protein (12–14%). All-purpose works but produces a softer, less chewy crumb. Avoid cake flour for bread. ⚖️"},
+  {k:['proof','rise','yeast'],a:"Under-proofed dough tastes yeasty and dense. Over-proofed dough collapses in the oven. The poke test: dough that springs back slowly is perfectly proofed! ⏱"},
+  {k:['egg','butter','room temperature'],a:"Always use room-temperature eggs and butter in cakes. Cold ingredients don't emulsify properly and can cause curdled, lumpy batters. Take them out 30–60 mins before baking. 🥚"},
+];
+function sendChat(){
+  const inp=document.getElementById('chat-input'),msg=inp.value.trim();if(!msg)return;
+  addMsg(msg,'user');inp.value='';
+  const lower=msg.toLowerCase();
+  let response="That's a great question! I'd recommend checking our FAQ section above, or try the search bar to find a relevant recipe. Our bakers are always testing new techniques — check back for more tips! 🍞";
+  for(const a of chatAnswers){if(a.k.some(k=>lower.includes(k))){response=a.a;break;}}
+  setTimeout(()=>addMsg(response,'bot'),600);
+}
+function addMsg(txt,type){
+  const msgs=document.getElementById('chat-msgs'),div=document.createElement('div');
+  div.className=`msg msg-${type}`;div.textContent=txt;msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;
+}
+function toggleChat(){document.getElementById('chat-win').classList.toggle('open');}
+
+// ── NEWSLETTER ──
+function subscribe(){const v=document.getElementById('nl-email').value;if(!v||!v.includes('@')){toast('Please enter a valid email ✉️');return;}document.getElementById('nl-email').value='';toast("You're subscribed! Welcome to Whisk & Co 🎉");}
+
+// ── TOAST ──
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);}
+
+// ── INIT REVEALS ──
+setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight-60)el.classList.add('visible');}),100);
+</script>
+</body>
+</html>
